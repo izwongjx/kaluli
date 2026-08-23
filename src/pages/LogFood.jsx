@@ -6,7 +6,6 @@ import { Search, Plus, Trash2, X, Utensils, IceCream, Cookie, Apple } from 'luci
 const LogFood = () => {
   const { logs, addLog, deleteLog, addMissingFood } = useStore();
   const [search, setSearch] = useState('');
-  const [missingFoodInput, setMissingFoodInput] = useState('');
   const [selectedFood, setSelectedFood] = useState(null);
   const [portion, setPortion] = useState(1);
   const [selectedSubItems, setSelectedSubItems] = useState({});
@@ -140,8 +139,22 @@ const LogFood = () => {
           placeholder="宝宝今天吃了什么呀？🍱"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full bg-white rounded-2xl py-4 pl-12 pr-4 shadow-sm border border-pink/20 focus:outline-none focus:ring-2 focus:ring-pink/50 transition-all font-medium text-slate-700 placeholder:text-slate-400"
+          className="w-full bg-white rounded-2xl py-4 pl-12 pr-12 shadow-sm border border-pink/20 focus:outline-none focus:ring-2 focus:ring-pink/50 transition-all font-medium text-slate-700 placeholder:text-slate-400"
         />
+        {search.trim() !== '' && (
+          <button
+            onClick={() => {
+              if (search.trim()) {
+                addMissingFood(search.trim());
+                setSearch('');
+                alert('已添加到待添加食物列表！获得 100 分 🎉');
+              }
+            }}
+            className="absolute inset-y-0 right-4 flex items-center text-pink hover:text-pink/80 transition-colors"
+          >
+            <Plus size={24} />
+          </button>
+        )}
       </div>
 
       {/* Results or Current Logs */}
@@ -193,28 +206,8 @@ const LogFood = () => {
               </div>
             ))}
             {filteredFood.length === 0 && (
-              <div className="flex flex-col items-center mt-8 p-6 bg-pink/5 rounded-3xl border border-pink/20 shadow-sm">
-                <div className="text-center text-slate-500 font-bold mb-4">找不到这个食物 😭</div>
-                <input
-                  type="text"
-                  placeholder="输入找不到的食物..."
-                  value={missingFoodInput}
-                  onChange={(e) => setMissingFoodInput(e.target.value)}
-                  className="w-full bg-white rounded-xl py-3 px-4 shadow-inner border border-pink/30 focus:outline-none focus:ring-2 focus:ring-pink/50 mb-4 text-sm font-medium text-slate-700 placeholder:text-slate-400"
-                />
-                <button
-                  onClick={() => {
-                    if(missingFoodInput.trim()) {
-                      addMissingFood(missingFoodInput.trim());
-                      setMissingFoodInput('');
-                      setSearch('');
-                      alert('记录成功！获得 100 分 🎉');
-                    }
-                  }}
-                  className="bg-pink text-white font-bold py-3 px-6 rounded-xl w-full flex items-center justify-center hover:bg-pink/90 transition-colors shadow-md text-sm"
-                >
-                  记录及获取100分 🪙
-                </button>
+              <div className="text-center text-slate-400 mt-8 font-medium bg-white/50 py-8 rounded-3xl border border-dashed border-slate-300">
+                找不到这个食物 😭<br/>点击搜索栏右侧的 + 来添加它吧！
               </div>
             )}
           </div>
