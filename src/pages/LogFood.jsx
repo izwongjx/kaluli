@@ -377,6 +377,8 @@ const LogFood = () => {
             </div>
           </>
         )}
+      </div>
+
       {/* Admin Modal */}
       {showAdminModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-6 backdrop-blur-sm animate-[overlayEnter_0.3s_ease-out]">
@@ -434,7 +436,6 @@ const LogFood = () => {
           </div>
         </div>
       )}
-      </div>
     </div>
   );
 };
