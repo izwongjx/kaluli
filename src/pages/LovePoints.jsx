@@ -1,12 +1,29 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useStore } from '../context/StoreContext';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 
 const LovePoints = () => {
-  const { points, pointHistory, addPoints, deductPoints } = useStore();
+  const { 
+    points, 
+    pointHistory, 
+    addPoints, 
+    deductPoints,
+    syncCode,
+    syncStatus,
+    syncError,
+    updateSyncCode,
+    disconnectSync,
+    syncWithCloud
+  } = useStore();
   const [showRules, setShowRules] = useState(false);
   const [redeemModal, setRedeemModal] = useState(null);
   const [errorModal, setErrorModal] = useState(false);
+  const [inputCode, setInputCode] = useState(syncCode);
+
+  useEffect(() => {
+    setInputCode(syncCode);
+  }, [syncCode]);
+
 
   const rewards = [
     { name: "Boo random", pts: 3000, emoji: "❓" },
@@ -62,6 +79,91 @@ const LovePoints = () => {
               <br/>
               超过 1600 kcal 的话？那天就没有 Boo Points 啦 😭。Boo Points 会在第二天早上发放！
             </p>
+          </div>
+        )}
+      </div>
+
+      {/* Device Sync */}
+      <div className="bg-white rounded-3xl p-5 shadow-sm border border-sage/20 mb-8">
+        <h3 className="font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+          <span>🔄</span> 多设备云同步
+        </h3>
+        <p className="text-xs text-slate-400 mb-4 font-medium leading-normal">
+          在手机和 iPad 上输入相同的同步暗号，即可自动同步所有的 Boo Points 和每日记录。
+        </p>
+
+        {syncCode ? (
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-2xl p-3">
+              <div className="flex flex-col">
+                <span className="text-xs text-slate-400 font-bold">当前同步暗号</span>
+                <span className="text-sm font-extrabold text-slate-700 tracking-wider uppercase">{syncCode}</span>
+              </div>
+              <button 
+                onClick={disconnectSync}
+                className="text-xs bg-red-50 text-red-500 hover:bg-red-100 font-bold px-3 py-1.5 rounded-xl transition-colors"
+              >
+                断开连接
+              </button>
+            </div>
+            
+            <div className="flex items-center justify-between mt-1">
+              <div className="flex items-center gap-1.5 text-xs font-bold">
+                {syncStatus === 'syncing' && (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+                    <span className="text-blue-500">正在同步数据...</span>
+                  </>
+                )}
+                {syncStatus === 'success' && (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-green-500" />
+                    <span className="text-green-500">已是最新数据</span>
+                  </>
+                )}
+                {syncStatus === 'error' && (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-red-500" />
+                    <span className="text-red-500">{syncError || '同步失败'}</span>
+                  </>
+                )}
+                {syncStatus === 'idle' && (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-slate-400" />
+                    <span className="text-slate-400">未同步</span>
+                  </>
+                )}
+              </div>
+              
+              <button
+                onClick={() => syncWithCloud()}
+                disabled={syncStatus === 'syncing'}
+                className="text-xs text-pink bg-pink/10 hover:bg-pink/20 disabled:opacity-50 font-bold px-3 py-1.5 rounded-xl transition-colors"
+              >
+                立即同步
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div className="flex gap-2">
+            <input
+              type="text"
+              placeholder="输入一个专属的同步暗号..."
+              value={inputCode}
+              onChange={(e) => setInputCode(e.target.value)}
+              className="flex-1 bg-slate-50 border border-slate-200 rounded-2xl px-4 py-2 text-sm focus:outline-none focus:border-pink font-semibold text-slate-700 placeholder:text-slate-300"
+            />
+            <button
+              onClick={() => {
+                if (inputCode.trim()) {
+                  updateSyncCode(inputCode.trim());
+                }
+              }}
+              disabled={!inputCode.trim()}
+              className="bg-pink text-white text-sm font-bold px-4 py-2 rounded-2xl disabled:opacity-50 hover:bg-pink/90 transition-colors shadow-sm whitespace-nowrap"
+            >
+              开启同步
+            </button>
           </div>
         )}
       </div>

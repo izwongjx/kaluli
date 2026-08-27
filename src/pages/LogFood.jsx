@@ -85,7 +85,8 @@ const LogFood = () => {
         }
       }
 
-      addLog({ ...selectedFood, name, kcalPerPortion: baseKcal }, portion);
+      const finalPortion = typeof portion === 'string' ? (parseFloat(portion) || 1) : portion;
+      addLog({ ...selectedFood, name, kcalPerPortion: baseKcal }, finalPortion);
       setSelectedFood(null);
       setSearch('');
       setPortion(1);
@@ -342,7 +343,7 @@ const LogFood = () => {
               </div>
             )}
 
-            <div className="flex justify-center gap-2 flex-wrap mb-6">
+            <div className="flex justify-center gap-2 flex-wrap mb-4">
               {(selectedFood.portions || [0.5, 1, 1.5, 2, 2.5, 3]).map(p => (
                 <button
                   key={p}
@@ -357,10 +358,48 @@ const LogFood = () => {
                 </button>
               ))}
             </div>
+
+            <div className="flex items-center justify-center gap-3 mb-6 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <span className="text-sm font-semibold text-slate-600">自定义份量数量:</span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setPortion(prev => Math.max(0.1, Math.round((parseFloat(prev) || 1) * 10 - 1) / 10))}
+                  className="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold transition-colors cursor-pointer"
+                >
+                  -
+                </button>
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={portion}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    if (val === '' || /^\d*\.?\d*$/.test(val)) {
+                      setPortion(val);
+                    }
+                  }}
+                  onBlur={() => {
+                    const parsed = parseFloat(portion);
+                    if (isNaN(parsed) || parsed <= 0) {
+                      setPortion(1);
+                    } else {
+                      setPortion(Math.round(parsed * 100) / 100);
+                    }
+                  }}
+                  className="w-16 h-8 text-center font-bold text-slate-700 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink/50"
+                />
+                <button
+                  onClick={() => setPortion(prev => Math.round((parseFloat(prev) || 1) * 10 + 1) / 10)}
+                  className="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 font-bold transition-colors cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
             
             <div className="text-center mb-6 bg-pink/10 py-3 rounded-2xl">
               <span className="font-bold text-pink text-lg">
-                {portion} × {getBaseTotal()} = {Math.round(portion * getBaseTotal())} kcal
+                {portion || 0} × {getBaseTotal()} = {Math.round((parseFloat(portion) || 0) * getBaseTotal())} kcal
               </span>
             </div>
             

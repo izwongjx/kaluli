@@ -178,6 +178,19 @@ export const FOOD_DB = [
     ]
   },
   {
+    name: "妈咪炒米粉 (Mami Fried Bee Hoon)",
+    kcalPerPortion: 0,
+    type: "composite",
+    preselectAll: true,
+    category: "主食",
+    items: [
+      { name: "面", kcal: 300 },
+      { name: "虾", kcal: 70 },
+      { name: "萝卜丝", kcal: 20 },
+      { name: "包菜丝", kcal: 20 }
+    ]
+  },
+  {
     name: "Maggi 杯面 (Maggi Cup Noodles)",
     kcalPerPortion: 0,
     type: "composite",
@@ -465,9 +478,26 @@ export const FOOD_DB = [
     category: "甜点"
   },
   {
-    name: "龙眼布丁 (Longan Pudding)",
-    kcalPerPortion: 150,
+    name: "花生红龟粿 (Peanut Ang Ku Kueh)",
+    kcalPerPortion: 200,
     category: "甜点"
+  },
+  {
+    name: "龙眼布丁 (Longan Pudding)",
+    kcalPerPortion: 0,
+    type: "composite",
+    preselectAll: true,
+    category: "甜点",
+    items: [
+      {
+        name: "规格 (Size)",
+        variants: [
+          { name: "Small", kcal: 150 },
+          { name: "Big", kcal: 250 }
+        ],
+        defaultVariant: 0
+      }
+    ]
   },
   {
     name: "芒果布丁 (Mango Pudding)",
@@ -529,5 +559,6 @@ export const FOOD_DB = [
   { name: "无籽西瓜 (Seedless Watermelon)", kcalPerPortion: 90, category: "水果" },
   { name: "黑加仑 (Blackcurrant)", kcalPerPortion: 30, category: "水果" },
   { name: "蔓越莓 (Cranberry)", kcalPerPortion: 25, category: "水果" },
-  { name: "番石榴 (Guava)", kcalPerPortion: 7, category: "水果", portions: [5, 10, 15, 20, 25, 30] }
+  { name: "番石榴 (Guava)", kcalPerPortion: 7, category: "水果", portions: [5, 10, 15, 20, 25, 30] },
+  { name: "圣女果 (Cherry Tomato)", kcalPerPortion: 3, category: "水果", portions: [5, 10, 15, 20, 25, 30] }
 ];
