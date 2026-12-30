@@ -51,6 +51,7 @@ export const FOOD_DB = [
       { name: "蟹柳炒蛋", kcal: 190, group: "蛋/豆腐 (Egg/Tofu)" },
       { name: "金瓜豆腐", kcal: 150, group: "蛋/豆腐 (Egg/Tofu)" },
       { name: "Hot Dog 煎蛋", kcal: 220, group: "蛋/豆腐 (Egg/Tofu)" },
+      { name: "大葱煎蛋", kcal: 170, group: "蛋/豆腐 (Egg/Tofu)" },
       { name: "酸甜鸡", kcal: 250, group: "肉类 (Meat)" },
       { name: "柠檬鸡", kcal: 250, group: "肉类 (Meat)" },
       { name: "辣子鸡", kcal: 300, group: "肉类 (Meat)" },
@@ -112,6 +113,7 @@ export const FOOD_DB = [
       { name: "橙汁鱼片", kcal: 300, group: "海鲜类 (Seafood)" },
       { name: "麦片鱼片", kcal: 340, group: "海鲜类 (Seafood)" },
       { name: "宫保鱼片", kcal: 280, group: "海鲜类 (Seafood)" },
+      { name: "酸甜鱼片", kcal: 300, group: "海鲜类 (Seafood)" },
       { name: "冬粉", kcal: 110, group: "其他 (Others)" }
     ]
   },
